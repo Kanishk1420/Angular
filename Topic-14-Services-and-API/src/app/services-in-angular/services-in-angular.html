@@ -4,6 +4,11 @@
 </p>
 <p>ng g s services/product will create the service folder inside product</p>
 <button (click)="getProductdata()">Load Product Data</button>
-@for (item of productData; track item) {
+@if (productdata.length > 0) {
+   <button (click)="clearProductData()">Clear Products</button>
+}
+@for (item of productdata; track item) {
   <p>{{item.name}}, {{item.brand}}, {{item.price}}</p>
+} @empty {
+  <p>No products loaded.</p>
 }

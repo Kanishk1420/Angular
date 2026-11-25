@@ -1,5 +1,12 @@
 import { Component } from '@angular/core';
 import { Product } from '../services/product';
+
+interface ProductData {
+  name: string;
+  brand: string;
+  price: number;
+}
+
 @Component({
   selector: 'app-services-in-angular',
   imports: [],
@@ -7,14 +14,13 @@ import { Product } from '../services/product';
   styleUrl: './services-in-angular.css',
 })
 export class ServicesInAngular {
-  productData: {
-        name: string;
-        brand: string;
-        price: number;
-      }[]
-    | undefined;
+  productdata: ProductData[] = [];
+
   constructor(private productService: Product) {}
-  getProductdata() {
-    this.productData = this.productService.getProductData();
-  }  
+  getProductdata(): void {
+    this.productdata = this.productService.getProductData();
+  }
+  clearProductData(): void {
+    this.productdata = [];
+  }
 }
