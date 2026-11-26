@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Product } from '../services/product';
+
 @Component({
   selector: 'app-api-in-angular',
   imports: [],
@@ -7,12 +8,17 @@ import { Product } from '../services/product';
   styleUrl: './api-in-angular.css',
 })
 export class ApiInAngular {
-Productlist:any
-constructor(private Product:Product){}
-ngOnInit(){
-this.Product.getProductDatalist().subscribe((data:any)=>{
-console.log(data);
-this.Productlist=data.products
-}) // Angular's HttpClient returns an Observable for asynchronous API calls. Observables are lazy, so we use .subscribe() to trigger the request and listen for the emitted data (or errors) once the server responds  
-}
+  Productlist = signal<any[]>([]);
+
+  constructor(private product: Product) {}
+
+  getproductlist() {
+    this.product.getProductDatalist().subscribe((data: any) => {
+      this.Productlist.set(data.products);
+    });
+  } // Angular's HttpClient returns an Observable for asynchronous API calls. Observables are lazy, so we use .subscribe() to trigger the request and listen for the emitted data (or errors) once the server responds 
+
+  clearProductData(): void {
+    this.Productlist.set([]);
+  }
 }
