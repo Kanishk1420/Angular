@@ -16,9 +16,9 @@ interface ProductData {
 export class ServicesInAngular {
   productdata: ProductData[] = [];
 
-  constructor(private productService: Product) {}
+  constructor(private product: Product) {}
   getProductdata(): void {
-    this.productdata = this.productService.getProductData();
+    this.productdata = this.product.getProductData();
   }
   clearProductData(): void {
     this.productdata = [];
