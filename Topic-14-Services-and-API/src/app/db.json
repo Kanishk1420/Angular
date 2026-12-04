@@ -29,6 +29,18 @@
       "name": "Sneha Iyer",
       "age": 24,
       "email": "sneha@example.com"
+    },
+    {
+      "name": "Kanishk Gupta",
+      "email": "Kanishkgupta2003@outlook.com",
+      "age": 45,
+      "id": 6
+    },
+    {
+      "name": "Kanishk Gupta",
+      "email": "Kanishkgupta",
+      "age": 23,
+      "id": 7
     }
   ]
 }

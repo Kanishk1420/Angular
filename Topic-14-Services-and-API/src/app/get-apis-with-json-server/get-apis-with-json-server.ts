@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { Users, UserData } from '../services/users';
+import { Users } from '../services/users';
+import { UserData } from '../interface/UserData';
 
 @Component({
   selector: 'app-get-apis-with-json-server',

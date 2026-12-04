@@ -1,0 +1,10 @@
+<h2>Post Api with Json Server</h2>
+<form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+  <input type="text" placeholder="Enter Name" name="name" ngModel/>
+  <br /><br />
+  <input type="text" placeholder="Enter Email" name="email" ngModel/>
+  <br /><br />
+  <input type="number" placeholder="Enter Age" name="age" ngModel/>
+  <br /><br />
+  <button>Add User</button>
+</form>
