@@ -15,4 +15,7 @@ export class Users {
   saveUsers(user:UserData){
   return this.http.post<UserData>(url,user)
   }
+  deleteUsers(id:number){
+  return this.http.delete(url + "/" + id);
+  }
 }
