@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ApisWithJsonServer } from './apis-with-json-server';
+import { GetApisWithJsonServer } from './get-apis-with-json-server';
 
-describe('ApisWithJsonServer', () => {
-  let component: ApisWithJsonServer;
-  let fixture: ComponentFixture<ApisWithJsonServer>;
+describe('GetApisWithJsonServer', () => {
+  let component: GetApisWithJsonServer;
+  let fixture: ComponentFixture<GetApisWithJsonServer>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ApisWithJsonServer],
+      imports: [GetApisWithJsonServer],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ApisWithJsonServer);
+    fixture = TestBed.createComponent(GetApisWithJsonServer);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

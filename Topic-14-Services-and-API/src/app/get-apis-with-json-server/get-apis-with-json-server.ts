@@ -2,12 +2,12 @@ import { Component, signal } from '@angular/core';
 import { Users, UserData } from '../services/users';
 
 @Component({
-  selector: 'app-apis-with-json-server',
+  selector: 'app-get-apis-with-json-server',
   imports: [],
-  templateUrl: './apis-with-json-server.html',
-  styleUrl: './apis-with-json-server.css',
+  templateUrl: './get-apis-with-json-server.html',
+  styleUrl: './get-apis-with-json-server.css',
 })
-export class ApisWithJsonServer {
+export class GetApisWithJsonServer {
   user = signal<UserData[]>([]);
 
   constructor(private users: Users) {}
