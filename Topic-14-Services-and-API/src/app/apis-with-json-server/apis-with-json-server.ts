@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Users } from '../services/users';
+import { Users, UserData } from '../services/users';
 
 @Component({
   selector: 'app-apis-with-json-server',
@@ -8,12 +8,12 @@ import { Users } from '../services/users';
   styleUrl: './apis-with-json-server.css',
 })
 export class ApisWithJsonServer {
-  user = signal<any[]>([]);
+  user = signal<UserData[]>([]);
 
   constructor(private users: Users) {}
 
   getUserslist() {
-    this.users.getUsers().subscribe((data: any) => {
+    this.users.getUsers().subscribe((data: UserData[]) => {
       this.user.set(data);
       console.log(this.user());
     });

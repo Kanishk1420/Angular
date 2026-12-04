@@ -1,6 +1,61 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
+// What https://dummyjson.com/products sends back: an OBJECT that holds the array, not the array itself
+export interface ProductListResponse {
+  products: ProductItem[];
+  total: number;
+  skip: number;
+  limit: number;
+}
+
+// ONE product inside "products"
+export interface ProductItem {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  price: number;
+  discountPercentage: number;
+  rating: number;
+  stock: number;
+  tags: string[];
+  brand?: string;
+  sku: string;
+  weight: number;
+  dimensions: ProductDimensions;
+  warrantyInformation: string;
+  shippingInformation: string;
+  availabilityStatus: string;
+  reviews: ProductReview[];
+  returnPolicy: string;
+  minimumOrderQuantity: number;
+  meta: ProductMeta;
+  images: string[];
+  thumbnail: string;
+}
+
+export interface ProductDimensions {
+  width: number;
+  height: number;
+  depth: number;
+}
+
+export interface ProductReview {
+  rating: number;
+  comment: string;
+  date: string; 
+  reviewerName: string;
+  reviewerEmail: string;
+}
+
+export interface ProductMeta {
+  createdAt: string;
+  updatedAt: string;
+  barcode: string;
+  qrCode: string;
+}
+
 const url = "https://dummyjson.com/products";
 @Injectable({
   // make that service globally available anywhere in your entire project, not tied to just one component.
@@ -18,6 +73,6 @@ export class Product {
     ];
   }
   getProductDatalist(){
-  return this.http.get(url);
+  return this.http.get<ProductListResponse>(url);
   }
 }
