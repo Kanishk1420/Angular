@@ -24,9 +24,15 @@ export class DeleteApisWithJsonServer {
     this.user.set([]);
   }
 
-  deleteUser(id:number){
-  this.users.deleteUsers(id).subscribe(()=>{
-  this.getUserslist();
-  })
+  deleteUser(id: number) {
+    this.users.deleteUsers(id).subscribe(() => {
+      this.getUserslist();
+    });
+  }
+
+  selectUser(id: number) {
+    this.users.SelectedUsers(id).subscribe((data: UserData) => {
+      this.users.selectedUser.set(data);
+    });
   }
 }

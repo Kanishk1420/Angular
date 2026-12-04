@@ -1,4 +1,4 @@
-<h2>Delete Api with Json Server</h2>
+<h2>Delete and Populate Data in Api with Json Server</h2>
 <button (click)="getUserslist()">Load User Data</button>
 
 @if (user().length > 0) {
@@ -6,10 +6,9 @@
 }
 
 @for (u of user(); track u.id) {
-  <p><b>Name:-</b>{{ u.name }}</p>
-  <p><b>Age:-</b>{{ u.age }}</p>
-  <p><b>Email:-</b>{{ u.email }}</p>
+  <p><b>Name:-</b>{{ u.name }},<b> Age:-</b>{{ u.age }},<b> Email:-</b>{{ u.email }}</p>
   <button (click)="deleteUser(u.id)">Delete</button>
+  <button (click)="selectUser(u.id)">Update User</button>
 } @empty {
   <p>No users loaded.</p>
 }

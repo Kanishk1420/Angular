@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UserData } from '../interface/UserData';
 import { Users } from '../services/users';
@@ -10,7 +10,7 @@ import { Users } from '../services/users';
   templateUrl: './post-apis-with-json-server.html',
 })
 export class PostApisWithJsonServer {
-constructor(private UserService: Users){}
+constructor(public UserService: Users){}
 users: UserData[] = []
 addUser(user: UserData){
   this.UserService.saveUsers(user).subscribe((data:UserData)=>{
