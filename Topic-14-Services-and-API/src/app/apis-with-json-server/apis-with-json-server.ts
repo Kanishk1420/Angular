@@ -18,7 +18,6 @@ export class ApisWithJsonServer {
   getUserslist() {
     this.users.getUsers().subscribe((data: UserData[]) => {
       this.user.set(data);
-      console.log(this.user());
     });
   }
 
@@ -36,7 +35,7 @@ export class ApisWithJsonServer {
     } else {
       // update user
       user.id = selected.id;
-      this.users.UpdateUsers(user).subscribe((data: UserData) => {
+      this.users.updateUsers(user).subscribe((data: UserData) => {
         console.log(data);
         // clear the selected user so the form empties and the button goes back to Add User:
         this.selectedUser.set(null);
@@ -53,6 +52,13 @@ export class ApisWithJsonServer {
 
   deleteUser(id: number) {
     this.users.deleteUsers(id).subscribe(() => {
+      this.getUserslist();
+    });
+  }
+
+  updateUser(id: number, email: string, age: number) {
+    this.users.patchUsers(id, { email: email, age: age }).subscribe((data: UserData) => {
+      console.log(data);
       this.getUserslist();
     });
   }

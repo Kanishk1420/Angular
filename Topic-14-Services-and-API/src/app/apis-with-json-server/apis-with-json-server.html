@@ -1,4 +1,4 @@
-<h2>Apis with Json Server (GET, POST, PUT, DELETE)</h2>
+<h2>Apis with Json Server (GET, POST, PUT, PATCH, DELETE)</h2>
 
 <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
   <input type="text" placeholder="Enter Name" name="name" [ngModel]="selectedUser()?.name" />
@@ -21,6 +21,10 @@
   <p><b>Name:-</b>{{ u.name }},<b> Age:-</b>{{ u.age }},<b> Email:-</b>{{ u.email }}</p>
   <button (click)="deleteUser(u.id)">Delete</button>
   <button (click)="selectUser(u.id)">Update User</button>
+  <br />
+  <input #emailInput type="text" placeholder="New Email" [value]="u.email" />
+  <input #ageInput type="number" placeholder="New Age" [value]="u.age" />
+  <button (click)="updateUser(u.id, emailInput.value, ageInput.valueAsNumber)">Update Email and Age</button>
 } @empty {
   <p>No users loaded.</p>
 }

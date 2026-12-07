@@ -1,15 +1,15 @@
 {
   "users": [
     {
-      "name": "Kanishkd",
+      "name": "Kanishk",
       "email": "kanishk@example.com",
-      "age": 23,
+      "age": 22,
       "id": 1
     },
     {
       "name": "Aarav Sharma",
       "email": "aarav@example.com",
-      "age": 26,
+      "age": 27,
       "id": 2
     },
     {

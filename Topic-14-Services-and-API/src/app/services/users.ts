@@ -20,7 +20,10 @@ export class Users {
   selectedUsers(id: number) {
     return this.http.get<UserData>(url + '/' + id);
   }
-  UpdateUsers(user:UserData){
-    return this.http.put<UserData>(url + '/'+ user.id,user);
+  updateUsers(user: UserData) {
+    return this.http.put<UserData>(url + '/' + user.id, user);
+  }
+  patchUsers(id: number, changes: Partial<UserData>) { // Partial means a UserData where every field is optional
+    return this.http.patch<UserData>(url + '/' + id, changes);
   }
 }
